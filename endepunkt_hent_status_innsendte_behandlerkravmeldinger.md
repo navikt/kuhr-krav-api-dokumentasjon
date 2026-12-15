@@ -136,11 +136,11 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/<behandlerkravmeldingId>
 |    └─ **guid**             | String   | GUID for regningen.                                                    |
 |    └─ **regningsnummer**   | String   | Regningsnummer.                                                        |
 |    └─ **merknader**        | Array    | Eventuelle merknader på regningen.                                     |
-|      └─ **nummer**         | String   | Merknadskode.                                                          |
+|      └─ **nummer**         | Number   | Merknadskode.                                                          |
 |      └─ **tekst**          | String   | Beskrivelse av merknaden.                                              |
 |      └─ **type**          | String   | Type merknad, F = feilmelding eller N = notis                                              |
 | └─ **merknader**           | Array    | Eventuelle merknader på innsendingen.                                  |
-|    └─ **nummer**           | String   | Merknadskode.                                                          |
+|    └─ **nummer**           | Number   | Merknadskode.                                                          |
 |    └─ **tekst**            | String   | Beskrivelse av merknaden.                                              |
 |    └─ **type**            | String   | Type merknad, F = feilmelding eller N = notis                                              |
 | **vedtak**                 | Object   | Informasjon om vedtaket og utbetalingen.                               |
@@ -150,7 +150,7 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/<behandlerkravmeldingId>
 |    └─ **kontonr**          | String   | Kontonummer for utbetalingen.                                          |
 |    └─ **kid**              | String   | KID-nummer for utbetalingen.                                           |
 | └─ **merknader**           | Array    | Eventuelle merknader på vedtaket.                                      |
-|    └─ **nummer**           | String   | Merknadskode.                                                          |
+|    └─ **nummer**           | Number   | Merknadskode.                                                          |
 |    └─ **tekst**            | String   | Beskrivelse av merknaden.                                              |
 |    └─ **type**            | String   | Type merknad, F = feilmelding eller N = notis                                              |
 
