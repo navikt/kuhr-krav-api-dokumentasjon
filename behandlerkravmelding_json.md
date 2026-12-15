@@ -612,6 +612,8 @@ Gyldighetsdatoen til oppgitt på EØS-dokumentasjon. Må oppgis hvis dok er angi
 Datoen dokumentet ble utstedt av annet EØS-land.  
 Dato må oppgis hvis dok er angitt som HAST eller S2, i enkelte tilfeller kan det også være aktuelt for DA1.
 
+Oppgis på formatet ÅÅÅÅ-MM-DD (1982-03-30).
+
 
 ----
 

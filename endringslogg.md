@@ -1,3 +1,16 @@
+## 2026-12-15
+
+2027-01_Fra_pilot_til_full_produksjon.md
+- Lagt til patch note
+
+behandlerkravmelding_json.md
+- La til datoformat for utstedelsedato for EEA dokumentasjon
+
+endepunkt_hent_status_innsendte_behandlerkravmeldinger.md
+- Nytt felt for merknader.type for å skille mellom feilmelding og notis
+- Oppdatert eksempler
+
+
 ## 2026-10-07
 
 README.md
@@ -5,9 +18,6 @@ README.md
 
 tesdata.md
 - Endret URLen til SyntPop
-
-
-
 
 ## 2026-09-23
 readme.md

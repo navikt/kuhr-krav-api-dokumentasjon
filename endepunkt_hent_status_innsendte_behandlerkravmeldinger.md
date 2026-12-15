@@ -106,7 +106,10 @@ Response
 
 ## Response – detaljer for ett krav
 
-Brukes når man henter **detaljer for et spesifikt krav**. Det returneres en liste av behandlerkravmeldinger med detaljer for resultatet av kontrollen og utbetalingen. Normalt vil listen bare ha ett innslag, men ved rebehandling vil det bli flere innslag for en melding. Der hver har sitt eget kontroll resultat og utbetaling. Feltet **rebehandling** angir om det er et resultat av rebehandling. 
+Brukes når man henter **detaljer for et spesifikt krav**. Det returneres en liste av behandlerkravmeldinger med detaljer for resultatet av kontrollen og utbetalingen. Regninger, innsendinger og vedtak kan ha egne merknader som beskriver feil eller annen informasjon. Typen på merknadene er enten F = feilmelding eller N = notis. Feilmelding er årsaken til en avvisning. Notiser er informasjon som ikke påvirker kontrollen eller utbetalingen, men som kan være nyttig å vite om.
+
+
+Normalt vil listen bare ha ett innslag, men ved rebehandling vil det bli flere innslag for en melding. Der hver har sitt eget kontroll resultat og utbetaling. Feltet **rebehandling** angir om det er et resultat av rebehandling. 
 
 ```http
 GET /kuhr/krav/v1/data/behandlerkravmelding/<behandlerkravmeldingId>
@@ -135,7 +138,11 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/<behandlerkravmeldingId>
 |    └─ **merknader**        | Array    | Eventuelle merknader på regningen.                                     |
 |      └─ **nummer**         | String   | Merknadskode.                                                          |
 |      └─ **tekst**          | String   | Beskrivelse av merknaden.                                              |
+|      └─ **type**          | String   | Type merknad, F = feilmelding eller N = notis                                              |
 | └─ **merknader**           | Array    | Eventuelle merknader på innsendingen.                                  |
+|    └─ **nummer**           | String   | Merknadskode.                                                          |
+|    └─ **tekst**            | String   | Beskrivelse av merknaden.                                              |
+|    └─ **type**            | String   | Type merknad, F = feilmelding eller N = notis                                              |
 | **vedtak**                 | Object   | Informasjon om vedtaket og utbetalingen.                               |
 | └─ **utbetaling**          | Object   | Utbetalingsinformasjon.                                                |
 |    └─ **belop**            | Number   | Utbetalt beløp.                                                        |
@@ -145,6 +152,7 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/<behandlerkravmeldingId>
 | └─ **merknader**           | Array    | Eventuelle merknader på vedtaket.                                      |
 |    └─ **nummer**           | String   | Merknadskode.                                                          |
 |    └─ **tekst**            | String   | Beskrivelse av merknaden.                                              |
+|    └─ **type**            | String   | Type merknad, F = feilmelding eller N = notis                                              |
 
 ---
 
@@ -213,9 +221,9 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/3f5cb512-d274-4c93-90af-437391c4294a
       "praksisId": "1004326178",
       "mottattidspunkt": "2025-07-16T11:20:00+02:00",
       "rebehandling": false,
+      "sumKravbelop": 396,
+      "sumUtbetaltbelop": 198,
       "innsending": {
-        "sumKravbelop": 396,
-        "sumUtbetaltbelop": 198,
         "antallRegninger": 2,
         "regninger": [
           {
@@ -225,7 +233,8 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/3f5cb512-d274-4c93-90af-437391c4294a
             "merknader": [
               {
                 "nummer": "710",
-                "tekst": "Samhandler har registrert at pasienten har frikort. Frikortvedtak er ikke registrert i frikortregisteret. Fra 1. april 2011 vil slike regninger bli automatisk avvist."
+                "tekst": "Samhandler har registrert at pasienten har frikort. Frikortvedtak er ikke registrert i frikortregisteret. Fra 1. april 2011 vil slike regninger bli automatisk avvist.",
+                "type": "F"
               }
             ]
           },
@@ -239,7 +248,8 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/3f5cb512-d274-4c93-90af-437391c4294a
         "merknader": [
           {
             "nummer": "458",
-            "tekst": "For behandling som kommer inn under frikort for helsetjenester, skal egenandelene rapporteres til Helfo minst hver 14. dag. Helfo anbefaler innsending via Helsenettet, ta kontakt med din EPJ-leverandør for oppkobling. Har du unntak fra å levere via Helsenettet, kan du bruke opplastningstjenesten i tjenesteportal for helseaktør https://internett-portal.helsedirektoratet.no"
+            "tekst": "For behandling som kommer inn under frikort for helsetjenester, skal egenandelene rapporteres til Helfo minst hver 14. dag. Helfo anbefaler innsending via Helsenettet, ta kontakt med din EPJ-leverandør for oppkobling. Har du unntak fra å levere via Helsenettet, kan du bruke opplastningstjenesten i tjenesteportal for helseaktør https://internett-portal.helsedirektoratet.no",
+            "type": "N"
           }
         ]
       },
@@ -253,7 +263,8 @@ GET /kuhr/krav/v1/data/behandlerkravmelding/3f5cb512-d274-4c93-90af-437391c4294a
         "merknader": [
           {
             "nummer": "1478",
-            "tekst": "1. januar 2021 ble de to frikort-ordningene for helsetjenester slått sammen til én ordning, med ett felles egenandelstak. Du må rapportere senest 14 dager etter behandlingen, for å unngå at frikortet til pasientene blir forsinket. Ved å se på din oversikt over takstbruk øverst på side 2 i dette vedtaket, vil du se snittalderen på dine regninger med egenandeler. Snittalderen bør være en god del lavere enn 14 dager, fordi du ved innsendingen hver 14. dag rapporterer inn egenandeler som er fra 0 til 14 dager gamle."
+            "tekst": "1. januar 2021 ble de to frikort-ordningene for helsetjenester slått sammen til én ordning, med ett felles egenandelstak. Du må rapportere senest 14 dager etter behandlingen, for å unngå at frikortet til pasientene blir forsinket. Ved å se på din oversikt over takstbruk øverst på side 2 i dette vedtaket, vil du se snittalderen på dine regninger med egenandeler. Snittalderen bør være en god del lavere enn 14 dager, fordi du ved innsendingen hver 14. dag rapporterer inn egenandeler som er fra 0 til 14 dager gamle.",
+            "type": "N"
           }
         ]
       }
